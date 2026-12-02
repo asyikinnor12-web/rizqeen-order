@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Rizqeen Fragrance</title>
+<style>
+:root{--bg:#f6f4f1;--card:#ffffff;--fg:#1d1b19;--muted:#6f6a64;--line:#e6e1da;--accent:#b3122a;--warnbg:#fdf0d8;--warnfg:#7a4a06;--badbg:#fbe4e4;--badfg:#8f1d1d;--ok:#1f6b3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:440px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:600;font-size:18px;margin:0}.sub{margin:0;font-size:12px;color:var(--muted)}
+.timer{background:var(--warnbg);color:var(--warnfg);border-radius:10px;padding:6px 12px;text-align:center}
+.timer small{display:block;font-size:11px}.timer b{font-size:20px;font-variant-numeric:tabular-nums}
+.timer.end{background:var(--badbg);color:var(--badfg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.prod{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prod:last-child{border-bottom:0}
+.img{width:84px;height:84px;border-radius:10px;background:#fff;border:1px solid var(--line);object-fit:contain}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);border-style:dashed}
+.duo{display:flex;width:84px;height:84px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.duo img,.duo div{width:50%;height:100%;object-fit:contain}
+.duo div{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);background:#faf8f5}
+.name{font-weight:600}.price{font-size:13px;color:var(--muted)}.price b{color:var(--accent)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+label{display:block;font-size:12px;color:var(--muted);margin-top:10px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.sum{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px;margin-top:6px}
+.go{width:100%;margin-top:14px;height:46px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.msg{min-height:20px;font-size:13px;margin-top:8px;color:var(--badfg)}
+.cat{padding:0}.cat summary{padding:14px;font-weight:600;cursor:pointer;color:var(--accent)}.cat .in{padding:0 14px 6px}.cat h3{font-size:13px;margin:12px 0 0;color:var(--muted);font-weight:600}.cat .prod{grid-template-columns:64px 1fr auto}.cat .img{width:64px;height:64px}
+.note{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><p class="brand">Rizqeen Fragrance</p><p class="sub">Harga promo live</p></div>
+    <div class="timer" id="tbox"><small>Promo tamat dalam</small><b id="timer">10:00</b></div>
+  </div>
+
+  <div class="card">
+    <div class="prod">
+      <img class="img" src="img/9pm_rebel_100ml_baru.jpg" alt="9PM Rebel 100ml">
+      <div><div class="name">9PM Rebel 100ml</div><div class="price"><b>RM30</b> + pos</div></div>
+      <div class="qty"><button onclick="q(0,-1)" aria-label="Kurang">-</button><span id="q0">0</span><button onclick="q(0,1)" aria-label="Tambah">+</button></div>
+    </div>
+    <div class="prod">
+      <img class="img" src="img/9pm_night_out_100ml.webp" alt="9PM Night Out 100ml">
+      <div><div class="name">9PM Night Out 100ml</div><div class="price"><b>RM32</b> + pos</div></div>
+      <div class="qty"><button onclick="q(1,-1)" aria-label="Kurang">-</button><span id="q1">0</span><button onclick="q(1,1)" aria-label="Tambah">+</button></div>
+    </div>
+    <div class="prod">
+      <div class="duo"><img src="img/9pm_rebel_100ml_baru.jpg" alt="Rebel"><img src="img/9pm_night_out_100ml.webp" alt="Night Out"></div>
+      <div><div class="name">Combo Rebel + Night Out</div><div class="price"><b>RM67</b> termasuk pos + free gift</div></div>
+      <div class="qty"><button onclick="q(2,-1)" aria-label="Kurang">-</button><span id="q2">1</span><button onclick="q(2,1)" aria-label="Tambah">+</button></div>
+    </div>
+  </div>
+
+  <details class="card cat"><summary>Nak perfume lain? Buka katalog</summary><div class="in" id="catlist"></div></details>
+
+  <div class="card">
+    <label for="nm">Nama penuh</label><input id="nm" placeholder="Nur Aisyah binti Ahmad">
+    <label for="tel">No telefon (WhatsApp)</label><input id="tel" placeholder="012-345 6789">
+    <label for="al">Alamat penuh dengan poskod</label><textarea id="al" rows="2" placeholder="No 12, Jalan Mawar 3, 43000 Kajang, Selangor"></textarea>
+    <label for="zn">Zon</label>
+    <select id="zn" onchange="calc()"><option value="5">Semenanjung (pos RM5)</option><option value="9">Sabah dan Sarawak (pos RM9)</option></select>
+  </div>
+
+  <div class="card">
+    <div class="sum"><span>Item</span><span id="sub">RM67.00</span></div>
+    <div class="sum"><span>Pos</span><span id="pos">RM0.00</span></div>
+    <div class="tot"><span>Jumlah</span><span id="tot">RM67.00</span></div>
+    <button class="go" onclick="send()">Teruskan ke bayaran</button>
+    <div class="msg" id="msg"></div>
+    <p class="note">Bayar melalui FPX atau DuitNow QR. Tracking J&amp;T dihantar ke WhatsApp.</p>
+  </div>
+</div>
+<script>
+const P=[30,32,67],Q=[0,0,1];let left=600;
+const CAT=[{"t":"Club de Nuit","s":"30 ml","p":14,"i":[["CDN Sillage","img/01_cdn_sillage.jpg"],["CDN Untold","img/02_cdn_untold.jpg"],["CDN Intense Man","img/03_cdn_intense_man.jpg"],["CDN Iconic","img/04_cdn_iconic.jpg"],["CDN Woman","img/05_cdn_woman.jpg"],["CDN Maleka","img/06_cdn_maleka.jpg"],["CDN Urban Elixir","img/07_cdn_urban_elixir.jpg"]]},{"t":"Rave Now","s":"50 ml","p":12.5,"i":[["Rave Now Rouge","img/10_rave_now_red.jpg"],["Rave Now White","img/11_rave_now_white.jpg"],["Rave Now Intense","img/12_rave_now_blue.jpg"],["Rave Now Pink","img/13_rave_now_pink.jpg"]]},{"t":"Aromatix","s":"30 ml","p":11,"i":[["Aromatix Red","img/14_aromatix_red.jpg"],["Aromatix Gold","img/15_aromatix_gold.jpg"],["Aromatix Orange","img/16_aromatix_orange.jpg"],["Aromatix Brown","img/17_aromatix_brown.jpg"]]},{"t":"9PM","s":"30 ml","p":8.5,"i":[["9PM","img/09_9pm.jpg"]]},{"t":"Xerjoff","s":"30 ml","p":10,"i":[["Xerjoff Muse","img/22_xerjoff_purple.jpg"],["Xerjoff Erba Pura","img/23_xerjoff_teal.jpg"],["Xerjoff Erba Gold","img/24_xerjoff_yellow.jpg"]]},{"t":"Marshmallow Blush","s":"30 ml","p":10,"i":[["Marshmallow Green","img/25_marsh_green.jpg"],["Marshmallow Pink","img/26_marsh_pink.jpg"],["Marshmallow Yellow","img/27_marsh_yellow.jpg"],["Marshmallow Blue","img/28_marsh_blue.jpg"]]},{"t":"Khamrah","s":"50 ml","p":13.5,"i":[["Khamrah Waha","img/29_khamrah_aqua.jpg"],["Khamrah","img/30_khamrah_amber.jpg"],["Khamrah Qahwa","img/31_khamrah_gold.jpg"],["Khamrah Dukhan","img/32_khamrah_red.jpg"]]},{"t":"Mini: Men\u0027s Collection","s":"30 ml","p":7,"i":[["GIO","img/01_gio.jpg"],["Selvace","img/06_selvace.jpg"],["212 Men","img/07_212_men.jpg"],["Locasit White","img/02_locasit_putih.jpg"],["Locasit Black","img/03_locasit_hitam.jpg"]]},{"t":"Mini: Torso Collection","s":"30 ml","p":7,"i":[["Torso Green","img/04_botol_badan_hijau.jpg"],["Torso Teal","img/05_botol_badan_teal.jpg"],["Torso Gold","img/23_botol_badan_kuning.jpg"]]},{"t":"Mini: Trophy Collection","s":"30 ml","p":7,"i":[["Trophy Gold","img/24_trophy_biru_emas.jpg"],["Trophy Aqua","img/25_trophy_teal.jpg"],["Trophy Silver","img/26_trophy_biru_silver.jpg"]]},{"t":"Mini: Heels Collection","s":"30 ml","p":9,"i":[["Heels Blue","img/27_heels_biru.jpg"],["Heels Red","img/28_heels_merah.jpg"],["Heels Pink","img/29_heels_pink.jpg"]]},{"t":"Mini: Floral Collection","s":"30 ml","p":7,"i":[["Cooc Chinela","img/10_cooc_chinela.jpg"],["Valontime Pink","img/12_valontime.jpg"],["Valontime Coral","img/21_valontime_coral.jpg"],["Rose VIP","img/14_rose_vip.jpg"],["212 Lady","img/22_212_lady.jpg"],["Hi Red","img/08_hi_merah.jpg"]]},{"t":"Mini: Sweet Collection","s":"30 ml","p":7,"i":[["Pink Crystal","img/11_pink_ball.jpg"],["Lilac Pom","img/09_bola_ungu.jpg"],["Pink Pom","img/13_bola_pink_pompom.jpg"],["Cloud","img/20_cloud.jpg"]]},{"t":"Mini: Signature Collection","s":"30 ml","p":7,"i":[["Ribbon","img/15_botol_reben.jpg"],["Sexy Scandal","img/16_sexy_scandal.jpg"],["Monogram Red","img/17_monogram_merah.jpg"],["Monogram Gold","img/19_monogram_emas.jpg"]]}];
+(function(){let h='';CAT.forEach(c=>{h+='<h3>'+c.t+' ('+c.s+')</h3>';c.i.forEach(it=>{const i=P.length;P.push(c.p);Q.push(0);
+h+='<div class="prod"><img class="img" loading="lazy" src="'+it[1]+'" alt="'+it[0]+'"><div><div class="name">'+it[0]+'</div><div class="price"><b>RM'+c.p.toFixed(2)+'</b> + pos</div></div>'+
+'<div class="qty"><button onclick="q('+i+',-1)" aria-label="Kurang">-</button><span id="q'+i+'">0</span><button onclick="q('+i+',1)" aria-label="Tambah">+</button></div></div>'})});
+document.getElementById('catlist').innerHTML=h})();
+function q(i,d){Q[i]=Math.max(0,Q[i]+d);document.getElementById('q'+i).textContent=Q[i];calc()}
+function calc(){const z=+document.getElementById('zn').value;let sub=0,single=0;Q.forEach((n,i)=>{sub+=n*P[i];if(i!==2)single+=n});
+const pos=single>0?z:(Q[2]>0&&z===9?4:0);
+document.getElementById('sub').textContent='RM'+sub.toFixed(2);document.getElementById('pos').textContent='RM'+pos.toFixed(2);document.getElementById('tot').textContent='RM'+(sub+pos).toFixed(2)}
+function send(){const m=document.getElementById('msg');m.style.color='';
+if(Q.every(n=>n===0)){m.textContent='Pilih sekurang-kurangnya satu item.';return}
+if(!document.getElementById('nm').value.trim()){m.textContent='Isi nama penuh.';return}
+if(!/^[0-9+\- ]{9,}$/.test(document.getElementById('tel').value.trim())){m.textContent='Isi no telefon yang betul.';return}
+if(!/\d{5}/.test(document.getElementById('al').value)){m.textContent='Alamat perlu ada poskod 5 digit.';return}
+m.style.color='var(--ok)';m.textContent='Sistem bayaran sedang disediakan. Sila WhatsApp kami untuk sahkan order.'}
+const t=setInterval(()=>{left--;document.getElementById('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+if(left<=0){clearInterval(t);document.getElementById('timer').textContent='Tamat';document.getElementById('tbox').classList.add('end')}},1000);
+calc();
+</script>
+</body>
+</html>
