@@ -19,9 +19,33 @@ const CONFIG = {
   COMBO_SHEET: 'Combo',
   RECEIPT_FOLDER: 'Resit Order Rizqeen',
   JNT_FOLDER: 'Import J&T Rizqeen',
-  // Berat default setiap parcel (kg) untuk fail J&T. Ubah dalam fail eksport jika perlu.
-  DEFAULT_WEIGHT_KG: 0.5,
+  SETTINGS_SHEET: 'Tetapan',
 };
+
+// Tetapan J&T disimpan dalam tab "Tetapan" (bukan dalam kod), supaya alamat dan
+// telefon pengirim tidak masuk ke GitHub. Nilai di sini hanya nilai awal.
+const SETTINGS_DEFAULTS = [
+  ['Nama Pengirim', ''],
+  ['Telefon Pengirim', ''],
+  ['Poskod Pengirim', ''],
+  ['Alamat Pengirim', ''],
+  ['Berat (kg)', 1],
+  ['Payment Method', 'PAYMONTHLY'],
+  ['Service Type', 'DROP OFF'],
+  ['Parcel Type', 'Standard'],
+  ['Goods Name', 'Perfume'],
+  ['Goods Type', 'PARCEL'],
+  ['Insurance', 'NO'],
+];
+
+// Kolum template Bulk Import J&T VIP (ikut fail import yang digunakan).
+const JNT_HEADERS = [
+  'Actual Weight', 'Sender Name', 'Sender Phone Number', 'Deliverer Postcode', 'Sender Address',
+  'Receiver Name', 'Receiver Phone Number', 'Receiver Postcode', 'Recipient address type', 'Receiver Address',
+  'Payment Method', 'Service Type', 'Number of packages', 'Parcel Type', 'Goods Name',
+  'Item length(cm)', 'Item width(cm)', 'Item height(cm)', 'Quantity', 'Goods Type',
+  'Customer Order Number', 'Remarks', 'Item Value', 'Insurance', 'COD Value',
+];
 
 const ORDER_HEADERS = [
   'Order ID', 'Masa', 'Nama', 'Telefon', 'Alamat', 'Poskod', 'Bandar', 'Negeri', 'Zon',
@@ -60,6 +84,7 @@ function setup() {
     cb.getRange(2, 6, 200).setDataValidation(
       SpreadsheetApp.newDataValidation().requireValueInList(['YA', 'TIDAK'], true).build());
   }
+  ensureSettings_();
   getFolder_(CONFIG.RECEIPT_FOLDER);
   getFolder_(CONFIG.JNT_FOLDER);
   const def = ss.getSheetByName('Sheet1');
@@ -71,7 +96,48 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('Rizqeen')
     .addItem('Eksport order SAH ke fail J&T', 'exportJnt')
     .addItem('Buat semula link WhatsApp tracking', 'rebuildWaLinks')
+    .addItem('Padankan tracking dari tab "Tracking J&T"', 'matchTracking')
+    .addItem('Buka tab Tetapan J&T', 'openSettings')
     .addToUi();
+}
+
+/**
+ * Tab "Tracking J&T": tampal 2 kolum dari senarai order J&T VIP
+ * (A = Customer Order Number / Order ID, B = Waybill / No Tracking).
+ * Fungsi ini isi No Tracking dalam tab Order dan buat link WhatsApp.
+ */
+function matchTracking() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let tr = ss.getSheetByName('Tracking J&T');
+  if (!tr) {
+    tr = ss.insertSheet('Tracking J&T');
+    tr.getRange(1, 1, 1, 2).setValues([['Customer Order Number', 'Waybill No']]).setFontWeight('bold').setBackground('#f3efe9');
+    tr.getRange('A:B').setNumberFormat('@');
+    ss.setActiveSheet(tr);
+    return SpreadsheetApp.getUi().alert('Tab "Tracking J&T" dibuat. Tampal Order ID (kolum A) dan no waybill (kolum B) dari J&T VIP, kemudian jalankan menu ini sekali lagi.');
+  }
+  const map = {};
+  tr.getDataRange().getValues().slice(1).forEach(r => {
+    const id = String(r[0]).trim(), wb = String(r[1]).trim();
+    if (id && wb) map[id] = wb;
+  });
+  const sh = ss.getSheetByName(CONFIG.ORDER_SHEET);
+  const ids = sh.getRange(2, COL['Order ID'], Math.max(sh.getLastRow() - 1, 1)).getValues();
+  let n = 0;
+  ids.forEach((r, i) => {
+    const row = i + 2, wb = map[String(r[0]).trim()];
+    if (!wb) return;
+    const cell = sh.getRange(row, COL['No Tracking']);
+    if (String(cell.getValue()).trim() === wb) return;
+    cell.setValue(wb);
+    setWaLink_(sh, row);
+    n++;
+  });
+  SpreadsheetApp.getUi().alert(`${n} order dikemas kini dengan no tracking.\nBuka tab Order, klik "Hantar tracking" untuk setiap customer.`);
+}
+
+function openSettings() {
+  SpreadsheetApp.getActiveSpreadsheet().setActiveSheet(ensureSettings_());
 }
 
 /** Order page minta senarai combo aktif. */
@@ -141,17 +207,25 @@ function rebuildWaLinks() {
 /** Eksport order yang Status Bayaran = Sah dan belum dieksport, ke fail Google Sheet untuk import J&T. */
 function exportJnt() {
   const ui = SpreadsheetApp.getUi();
+  const s = getSettings_();
+  const missing = ['Nama Pengirim', 'Telefon Pengirim', 'Poskod Pengirim', 'Alamat Pengirim'].filter(k => !s[k]);
+  if (missing.length) return ui.alert('Isi dulu tab "Tetapan": ' + missing.join(', '));
+
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CONFIG.ORDER_SHEET);
   const data = sh.getDataRange().getValues();
   const rows = [];
   const marks = [];
   for (let r = 1; r < data.length; r++) {
     const v = data[r];
-    if (v[COL['Status Bayaran'] - 1] === 'Sah' && !v[COL['Status Pos'] - 1]) {
+    const get = h => v[COL[h] - 1];
+    if (get('Status Bayaran') === 'Sah' && !get('Status Pos')) {
+      const address = `${get('Alamat')}, ${get('Poskod')} ${get('Bandar')}, ${get('Negeri')}`;
       rows.push([
-        v[COL['Nama'] - 1], "'" + v[COL['Telefon'] - 1], v[COL['Alamat'] - 1], "'" + v[COL['Poskod'] - 1],
-        v[COL['Bandar'] - 1], v[COL['Negeri'] - 1], CONFIG.DEFAULT_WEIGHT_KG, 'Perfume',
-        v[COL['Kuantiti'] - 1], v[COL['Subtotal (RM)'] - 1], v[COL['Order ID'] - 1],
+        s['Berat (kg)'], s['Nama Pengirim'], localPhone_(s['Telefon Pengirim']), String(s['Poskod Pengirim']),
+        s['Alamat Pengirim'], get('Nama'), localPhone_(get('Telefon')), String(get('Poskod')), 'HOME', address,
+        s['Payment Method'], s['Service Type'], 1, s['Parcel Type'], s['Goods Name'],
+        '', '', '', 1, s['Goods Type'],
+        get('Order ID'), '', '', s['Insurance'], '',
       ]);
       marks.push(r + 1);
     }
@@ -161,14 +235,47 @@ function exportJnt() {
   const name = 'J&T import ' + Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd HHmm');
   const out = SpreadsheetApp.create(name);
   const os = out.getSheets()[0];
-  os.appendRow(['Nama Penerima', 'Telefon', 'Alamat', 'Poskod', 'Bandar', 'Negeri',
-    'Berat (kg)', 'Kandungan', 'Kuantiti', 'Nilai (RM)', 'Rujukan (Order ID)']);
-  os.getRange(2, 1, rows.length, rows[0].length).setValues(rows);
+  // Kolum telefon dan poskod sebagai teks supaya sifar di depan tidak hilang.
+  os.getRange(1, 1, rows.length + 1, JNT_HEADERS.length).setNumberFormat('@');
+  os.getRange(1, 1, 1, JNT_HEADERS.length).setValues([JNT_HEADERS]);
+  os.getRange(2, 1, rows.length, JNT_HEADERS.length).setValues(rows.map(r => r.map(String)));
+  SpreadsheetApp.flush();
   DriveApp.getFileById(out.getId()).moveTo(getFolder_(CONFIG.JNT_FOLDER));
   marks.forEach(r => sh.getRange(r, COL['Status Pos']).setValue('Dieksport J&T'));
 
-  ui.alert(`${rows.length} order dieksport.\n\nFail: ${out.getUrl()}\n\n` +
-    'Buka fail itu > File > Download > Microsoft Excel (.xlsx), kemudian upload di J&T VIP (Bulk Import).');
+  const xlsx = `https://docs.google.com/spreadsheets/d/${out.getId()}/export?format=xlsx`;
+  const html = HtmlService.createHtmlOutput(
+    `<div style="font:14px sans-serif">${rows.length} order dieksport.<br><br>` +
+    `<a href="${xlsx}" target="_blank" style="font-size:16px">Download fail Excel untuk J&amp;T</a><br><br>` +
+    'Kemudian log masuk J&amp;T VIP &gt; Bulk Import &gt; upload fail itu &gt; print airwaybill.</div>')
+    .setWidth(380).setHeight(170);
+  ui.showModalDialog(html, 'Eksport J&T');
+}
+
+function ensureSettings_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let st = ss.getSheetByName(CONFIG.SETTINGS_SHEET);
+  if (st) return st;
+  st = ss.insertSheet(CONFIG.SETTINGS_SHEET);
+  st.getRange(1, 1, 1, 2).setValues([['Tetapan', 'Nilai']]).setFontWeight('bold').setBackground('#f3efe9');
+  st.getRange(2, 1, SETTINGS_DEFAULTS.length, 2).setValues(SETTINGS_DEFAULTS);
+  st.getRange(2, 2, SETTINGS_DEFAULTS.length).setNumberFormat('@');
+  st.setColumnWidth(1, 180);
+  st.setColumnWidth(2, 360);
+  return st;
+}
+
+function getSettings_() {
+  const rows = ensureSettings_().getDataRange().getValues().slice(1);
+  return Object.fromEntries(rows.map(r => [String(r[0]).trim(), r[1] === '' ? '' : String(r[1]).trim()]));
+}
+
+/** 60123456789 -> 0123456789 (format telefon dalam fail J&T). */
+function localPhone_(t) {
+  let p = String(t).replace(/\D/g, '');
+  if (p.startsWith('60')) p = p.slice(1);
+  if (!p.startsWith('0')) p = '0' + p;
+  return p;
 }
 
 // ---------- helpers ----------
