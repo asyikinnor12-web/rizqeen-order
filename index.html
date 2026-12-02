@@ -158,7 +158,7 @@ function q(i,d){if(IT[i].combo&&left<=0&&!locked)return;Q[i]=Math.max(0,Q[i]+d);
 function zone(){return SS.includes($('ng').value)?'SS':'SM'}
 function totals(){const ss=zone()==='SS';let sub=0,single=0;
  IT.forEach((it,i)=>{if(!Q[i])return;sub+=Q[i]*(it.combo&&ss?it.p_ss:it.p);if(!it.combo)single+=Q[i]});
- const pos=single>0?(ss?9:5):0;return{sub,pos,tot:sub+pos}}
+ const pos=single>0?(ss?9:5.5):0;return{sub,pos,tot:sub+pos}}
 function calc(){const t=totals();$('sub').textContent=rm(t.sub);$('pos').textContent=rm(t.pos);$('tot').textContent=rm(t.tot);
  $('poslbl').textContent=$('ng').value?'Pos ('+(zone()==='SS'?'Sabah/Sarawak':'Semenanjung')+')':'Pos (pilih negeri)'}
 function cart(){const ss=zone()==='SS';return IT.map((it,i)=>Q[i]?{nama:it.nama,qty:Q[i],harga:it.combo&&ss?it.p_ss:it.p}:null).filter(Boolean)}
