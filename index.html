@@ -52,6 +52,7 @@ input[type=file]::file-selector-button{border:1px solid var(--gold);background:t
 .go:disabled{opacity:.6;cursor:wait}
 .ghost{width:100%;margin-top:10px;height:42px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
 .msg{min-height:20px;font-size:13px;margin-top:8px;color:var(--badfg)}
+.qr{text-align:center;margin:10px 0 4px}.qr img{display:block;width:100%;max-width:260px;margin:6px auto 10px;border-radius:14px}.qr .copy{display:inline-block;text-decoration:none;padding:5px 14px}.qrt{font-size:12px;color:var(--muted);margin:6px 0}
 .bank{background:#0f0c0a;border:1px solid #4a3a20;border-radius:12px;padding:12px 14px;margin:10px 0}
 .bank div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:5px 0}
 .bank div+div{border-top:1px dashed var(--line)}
@@ -125,7 +126,13 @@ input[type=file]::file-selector-button{border:1px solid var(--gold);background:t
   <section id="step2" hidden>
     <div class="card">
       <h2>Bayaran</h2>
-      <p class="hint">Transfer jumlah di bawah ke akaun ini, kemudian upload resit.</p>
+      <p class="hint">Bayar jumlah di bawah guna QR atau transfer bank, kemudian upload resit.</p>
+      <div class="qr" id="qrbox">
+        <p class="qrt">Scan DuitNow QR guna <b>TNG eWallet</b> atau mana-mana app bank</p>
+        <img src="img/qr-duitnow.png" alt="DuitNow QR RIZQEEN VENTURE" onerror="document.getElementById('qrbox').hidden=true">
+        <a class="copy" href="img/qr-duitnow.png" download="QR-Rizqeen.png">Simpan QR</a>
+        <p class="qrt">atau transfer ke akaun di bawah</p>
+      </div>
       <div class="bank">
         <div><span>Bank</span><b>OCBC Bank</b></div>
         <div><span>Nama akaun</span><b>RIZQEEN VENTURE</b></div>
