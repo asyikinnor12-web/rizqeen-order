@@ -4,79 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order Rizqeen Fragrance</title>
-<meta name="theme-color" content="#0d0b09">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0b09;--card:#17130f;--card2:#1e1914;--fg:#f3ece1;--muted:#a59a8a;--line:#33291f;--gold:#c9a45c;--gold2:#e6c98a;--accent:#d8b46a;--warnbg:#2a2113;--warnfg:#e6c98a;--badbg:#3a1616;--badfg:#f0a5a5;--ok:#e6c98a;--okbg:#241d12}
+:root{--bg:#ffffff;--card:#ffffff;--fg:#111111;--muted:#555555;--line:#cfcfcf;--soft:#e6e6e6;--accent:#111111;--warnbg:#111111;--warnfg:#ffffff;--badbg:#f3f3f3;--badfg:#b3122a;--ok:#111111;--okbg:#f4f4f4}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2a2016 0%,var(--bg) 60%) fixed,var(--bg);color:var(--fg);font:15px/1.55 "Jost",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:460px;margin:0 auto;padding:22px 16px 48px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:26px;letter-spacing:7px;margin:0;line-height:1;color:var(--gold2)}
-.sub{margin:6px 0 0;font-size:9.5px;letter-spacing:3px;white-space:nowrap;color:var(--muted);text-transform:uppercase}
-.timer{background:var(--warnbg);color:var(--warnfg);border:1px solid #4a3a20;border-radius:12px;padding:7px 12px;text-align:center;min-width:118px}
-.timer small{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;opacity:.85}.timer b{font-size:22px;font-variant-numeric:tabular-nums;font-weight:500}
-.timer.end{background:var(--badbg);color:var(--badfg);border-color:#5a2424}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.card h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;letter-spacing:.5px;margin:0 0 4px;color:var(--gold2)}
-.card .hint{font-size:12px;color:var(--muted);margin:0 0 8px}
-.prod{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+body{margin:0;background:#efefef;color:var(--fg);font:15px/1.5 "Montserrat","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:0 0 40px;background:var(--bg);min-height:100vh}
+.top{display:flex;align-items:center;padding:22px 18px 16px;border-bottom:1.5px solid var(--line)}
+.brandbox{text-align:center;flex:none}
+.brand{font-weight:500;font-size:24px;letter-spacing:6px;margin:0;line-height:1}
+.sub{margin:7px 0 0;font-size:9px;letter-spacing:6px}
+.vline{width:1.5px;align-self:stretch;background:#222;margin:2px 16px}
+.ttl .big{font-size:40px;font-weight:900;letter-spacing:-1.5px;line-height:.95}
+.ttl .s1{font-size:9.5px;letter-spacing:3px;margin-top:6px}
+.timer{display:flex;justify-content:space-between;align-items:center;background:var(--warnbg);color:var(--warnfg);padding:9px 18px}
+.timer small{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase}.timer b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer.end{background:var(--badbg);color:var(--badfg)}
+section{padding:0 14px}
+.card{background:var(--card);border:1.5px solid var(--line);padding:14px 16px;margin-top:14px}
+.card h2{font-size:22px;font-weight:800;letter-spacing:-.5px;margin:0 0 2px}
+.card .hint{font-size:11px;color:var(--muted);margin:0 0 8px;letter-spacing:.3px}
+.prod{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--soft)}
 .prod:last-child{border-bottom:0}
 .prod.off{opacity:.4}
-.prod.combo:last-child{border-bottom:0;margin-bottom:-16px;border-radius:0 0 16px 16px}
-h2,.brand,.tot span:last-child,.done .id{font-variant-numeric:lining-nums}
-.prod.combo{background:linear-gradient(90deg,rgba(201,164,92,.10),transparent);margin:0 -16px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.img{width:84px;height:84px;border-radius:12px;background:#f7f3ec;border:1px solid #4a3a20;object-fit:contain}
-.duo{display:flex;width:84px;height:84px;border:1px solid #4a3a20;border-radius:12px;overflow:hidden;background:#f7f3ec}
+.prod.combo{border-bottom:0}
+.img{width:84px;height:84px;background:#fff;object-fit:contain;border:1px solid var(--soft)}
+.duo{display:flex;width:84px;height:84px;border:1px solid var(--soft);overflow:hidden;background:#fff}
 .duo img{width:50%;height:100%;object-fit:contain}
-.name{font-weight:500;letter-spacing:.2px}.price{font-size:12px;color:var(--muted)}.price b{color:var(--gold);font-size:15px;font-weight:600;margin-right:2px}
-.qty{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:17px;line-height:1;cursor:pointer}
-.qty button:hover:not(:disabled){background:var(--gold);color:#17130f}
-.qty button:disabled{cursor:not-allowed;opacity:.4}
-.cat{padding:0}.cat summary{padding:16px;font-weight:500;cursor:pointer;color:var(--gold2);letter-spacing:.3px}.cat .in{padding:0 16px 8px}
-.cat h3.grp{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;letter-spacing:.5px;text-transform:none;color:var(--gold2);margin:18px 0 4px}
+.name{font-weight:700;letter-spacing:-.1px;line-height:1.25}.price{font-size:11px;color:var(--muted);margin-top:2px}.price b{color:var(--fg);font-size:16px;font-weight:800;margin-right:2px}
+.qty{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-weight:700}
+.qty button{width:32px;height:32px;border:1.5px solid var(--fg);background:#fff;color:var(--fg);font-size:17px;line-height:1;cursor:pointer;border-radius:0}
+.qty button:hover:not(:disabled){background:var(--fg);color:#fff}
+.qty button:disabled{cursor:not-allowed;opacity:.35}
+.cat{padding:0}.cat summary{padding:14px 16px;font-weight:800;cursor:pointer;letter-spacing:-.2px}.cat .in{padding:0 16px 8px}
+.cat h3.grp{font-size:10.5px;letter-spacing:4px;text-transform:uppercase;color:var(--fg);font-weight:600;margin:18px 0 4px;padding-top:12px;border-top:1.5px solid var(--fg)}
 .catq{margin:2px 0 6px}
-.col{border-top:1px solid var(--line)}.col summary{padding:12px 0;cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.col summary::-webkit-details-marker{display:none}.col summary:after{content:"+";color:var(--gold);font-size:18px}.col[open] summary:after{content:"\2013"}
-.col summary small{flex:1;text-align:right;font-size:11px;color:var(--muted);font-weight:400}
-.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:#8a7f70;background:#f2ede4}
-.ask{font-size:11px;color:var(--gold);border:1px dashed #4a3a20;border-radius:20px;padding:4px 10px;white-space:nowrap}.hold{color:var(--muted)}
-.cat h3{font-size:11px;margin:16px 0 0;color:var(--gold);font-weight:500;letter-spacing:2.5px;text-transform:uppercase}.cat .prod{grid-template-columns:64px 1fr auto}.cat .img{width:64px;height:64px}
-label{display:block;font-size:11px;color:var(--muted);margin-top:12px;letter-spacing:.5px}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#0f0c0a;color:var(--fg);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-input::placeholder,textarea::placeholder{color:#6b6156}
-select option{background:#17130f;color:var(--fg)}
+.col{border-top:1px solid var(--soft)}.col summary{padding:12px 0;cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;letter-spacing:-.2px}.col summary::-webkit-details-marker{display:none}.col summary:after{content:"+";font-size:18px;font-weight:400}.col[open] summary:after{content:"\2013"}
+.col summary small{flex:1;text-align:right;font-size:9.5px;color:var(--muted);font-weight:500;letter-spacing:1.5px;text-transform:uppercase}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:9.5px;color:#999;background:#f4f4f4}
+.ask{font-size:10px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;white-space:nowrap;color:var(--muted)}.hold{color:var(--muted)}
+.cat h3{margin:16px 0 0}.cat .prod{grid-template-columns:64px 1fr auto}.cat .img{width:64px;height:64px}
+label{display:block;font-size:10.5px;color:var(--muted);margin-top:12px;letter-spacing:1px;text-transform:uppercase}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:0;font:inherit;background:#fff;color:var(--fg);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--fg)}
 input[type=file]{padding:9px;color:var(--muted)}
-input[type=file]::file-selector-button{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:8px;padding:6px 10px;margin-right:10px;font:inherit;font-size:12px;cursor:pointer}
+input[type=file]::file-selector-button{border:1.5px solid var(--fg);background:#fff;color:var(--fg);padding:6px 10px;margin-right:10px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sum{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:2px 0}
-.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.tot span:last-child{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;color:var(--gold2)}
-.go{width:100%;margin-top:16px;height:50px;border:0;border-radius:12px;background:linear-gradient(135deg,#e6c98a,#b8893f);color:#17130f;font:inherit;font-size:15px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(201,164,92,.25)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-top:10px;padding-top:10px;border-top:1.5px solid var(--line)}
+.tot span:last-child{font-size:28px;font-weight:900;letter-spacing:-1px;text-transform:none}
+.go{width:100%;margin-top:16px;height:52px;border:0;border-radius:0;background:var(--fg);color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
 .go:disabled{opacity:.6;cursor:wait}
-.ghost{width:100%;margin-top:10px;height:42px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+.ghost{width:100%;margin-top:10px;height:44px;border:1.5px solid var(--line);border-radius:0;background:#fff;color:var(--fg);font:inherit;font-size:12px;letter-spacing:1px;cursor:pointer}
 .msg{min-height:20px;font-size:13px;margin-top:8px;color:var(--badfg)}
-.qr{text-align:center;margin:10px 0 4px}.qr img{display:block;width:100%;max-width:260px;margin:6px auto 10px;border-radius:14px}.qr .copy{display:inline-block;text-decoration:none;padding:5px 14px}.qrt{font-size:12px;color:var(--muted);margin:6px 0}
-.bank{background:#0f0c0a;border:1px solid #4a3a20;border-radius:12px;padding:12px 14px;margin:10px 0}
-.bank div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:5px 0}
-.bank div+div{border-top:1px dashed var(--line)}
-.bank span{color:var(--muted);font-size:12px;flex:1}
-.bank b{font-weight:500;color:var(--fg);letter-spacing:.5px}
-.copy{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:20px;font-size:11px;padding:3px 10px;cursor:pointer}
+.qr{text-align:center;margin:10px 0 4px}.qr img{display:block;width:100%;max-width:250px;margin:6px auto 10px}.qr .copy{display:inline-block;text-decoration:none;padding:6px 16px}.qrt{font-size:11.5px;color:var(--muted);margin:6px 0}
+.bank{border:1.5px solid var(--line);padding:10px 14px;margin:10px 0}
+.bank div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:6px 0}
+.bank div+div{border-top:1px solid var(--soft)}
+.bank span{color:var(--muted);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;flex:1}
+.bank b{font-weight:800}
+.copy{border:1.5px solid var(--fg);background:#fff;color:var(--fg);border-radius:0;font-size:10.5px;font-weight:700;letter-spacing:1px;padding:3px 9px;cursor:pointer;text-transform:uppercase}
 .items{font-size:13px;color:var(--muted);margin:0;padding-left:18px}
-.done{text-align:center}.done .id{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;letter-spacing:2px;background:var(--okbg);color:var(--ok);border:1px solid #4a3a20;border-radius:12px;padding:12px;margin:12px 0}
-.note{font-size:11px;color:var(--muted);text-align:center;margin-top:18px;letter-spacing:.5px}
+.done{text-align:center}.done .id{font-size:28px;font-weight:900;letter-spacing:1px;background:var(--okbg);color:var(--ok);border:1.5px solid var(--fg);padding:12px;margin:12px 0}
+.note{font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);text-align:center;margin:20px 14px 0;padding-top:12px;border-top:1.5px solid var(--line)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div><p class="brand">RIZQEEN</p><p class="sub">Fragrance · Order live</p></div>
-    <div class="timer" id="tbox"><small>Combo live tamat dalam</small><b id="timer">10:00</b></div>
+    <div class="brandbox"><p class="brand">RIZQEEN</p><p class="sub">FRAGRANCE</p></div>
+    <div class="vline"></div>
+    <div class="ttl"><div class="big">Order.</div><div class="s1">THE FRAGRANCE COLLECTION</div></div>
   </div>
+  <div class="timer" id="tbox"><small>Combo live tamat dalam</small><b id="timer">10:00</b></div>
 
   <section id="step1">
     <div class="card">
